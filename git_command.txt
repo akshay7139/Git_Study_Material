@@ -1,0 +1,185 @@
+# Configure Username & Email:- 
+  git config --global user.name "Sample Name"
+  git config --global user.email "sample123@gmail.com"
+  git config --list
+==============================================================================================
+
+# 1st Version of File:- "New File"
+
+  git init (.git folder)(to check => ls -la)
+  git status
+  git add filename/* (into staging area)
+  [git rm --cached filename ( to unstage )]
+  git commit -m "Write Message here"   (Creating permanent record in repository's history)
+  git log (To check the commit file details-Author,Date,branch,commitID)
+  git branch (To check current branch)
+==============================================================================================
+
+# 2nd Version of File:- "Modified File"
+ 
+  git diff (Show the difference between old & modified file after commit)
+  git diff --cached (when file is in staging area after git add)
+  git restore filename (To discard changes in working directory)
+  git add filename
+  git status 
+  [git restore --staged filename (To unstage)]
+  git commit -m "Write new msg"
+  git log
+==============================================================================================
+
+# View files from old commit:-
+
+  git show commitID:filename/* (To see old file)
+==============================================================================================  
+
+# Get old version with git checkout:-
+  
+  git checkout commitID -- filename/*  (To see old version of file)
+  git checkout branch-name -- filename/*  (To see latest version of file)
+==============================================================================================
+
+# Working with git restore:-  [Negative Cases]
+  
+  CASE-1: To undo changes, get last successful change
+  
+	git restore filename/. (. means all files) (To undo changes, get last successful change)
+  
+  CASE-2: If we added the changes using git add then 
+  
+	git restore --staged filepath/.  (To unstage)
+  	git restore filepath/.   (To discard changes in working directory)
+
+  CASE-3: Added changes to staging area(didn't commit) after this added more changes to file
+  
+	git restore --worktree ./filename (Discard the changes & keep file in staging area as it is)
+	
+  CASE-4: If we commit wrong file
+  
+	git reset --soft HEAD^  (Uncommit & keep the changes as it is)
+	git reset --hard HEAD^  (Uncommit & discard the changes)
+==============================================================================================
+
+# Working with git log:-
+
+  git log (To see all commits)
+  git log -p -2  (Last 2 commit with difference in that)
+  git log --stat  (Summary of changes in all commit)
+
+  git log --pretty=oneline   (return all commitID & commit messages & current HEAD branch)
+Ex.
+35ae6917485844532117cc414d0699d9a36f8eb0 (HEAD -> master) 4th Version of index.html
+6344ee6d76d51ff01ac8ffdf7fa2aa3f887fc247 3rd Version of index.html
+4f3e1c444ac885bb3a3567f169e1e27b7120e250 This is 2nd version
+eef0024416d761dc288d61bf4fe0238eb344faed 1st version of index.html
+
+  git log --pretty=format:"%h - %an, %ar:%s"   (HashNo - AuthorName, CommitTime:CommitMessage)
+Ex.   
+35ae691 - Akshay Dhere, 28 minutes ago:4th Version of index.html
+6344ee6 - Akshay Dhere, 2 hours ago:3rd Version of index.html
+4f3e1c4 - Akshay Dhere, 2 hours ago:This is 2nd version
+eef0024 - Akshay Dhere, 2 hours ago:1st version of index.html
+
+  git log -S function_name  (gives part of code added in which commit)
+Ex.
+git log -S "h1"
+
+  git log --grep="fix bug"    (Search commit msg)
+Ex.
+git log --grep="version"
+
+  git log --since="2024-01-01"    (Check commits by date)
+  git log --until="2024-01-01"
+  git log --author="Paul"       (Check commits by author name)
+  git log --no-merges
+==============================================================================================
+
+# Working with Remote Repo:-
+
+  git push  (Committed changes from Local to Remote repo)
+  git pull  (Fetch the latest files from Remote repo to Local)
+
+  git remote   (To check the local repo is connected to remote)
+  git remote -v 
+==============================================================================================
+
+# Git Branch & Merge:-
+  
+  git branch   (Check current branch)
+  git branch new_branch_name  (To create new branch)
+  git checkout   (To change/switched to other branch)
+  git merge branch_name (To merge the one branch to other branch)
+==============================================================================================
+
+# Merge Conflict:-
+
+  When to employees committed the changes in same file section at two different branches and tried to merge the one into another then merge conflict issue arises.
+==============================================================================================
+
+# Git Forking & Pull Request:-
+
+  - A fork is a copy of repository. Forking a repository allows you to freely experiment with changes without affecting the original project.
+  - 
+==============================================================================================
+
+# Git Ignore:-
+  
+  it will ignore the mentioned files in .gitignore file when you try to commit and only commit .gitignore file to keep secrete file hidden from other.
+==============================================================================================
+
+# Git Clean:-
+
+  It will remove the untracked/unwanted files from repo to keep clean repo.
+  
+  git clean -n  (Shows which files would remove)
+  git clean -f  (remove permenently untracked files from repo)
+==============================================================================================
+
+# Git Tags:-
+
+  Giving name to commits to identify easily.
+
+  git tag -a tag_name -m "Type Message"  (To create annotated tags)
+  git tag   (shows list of tags)
+  git show tag_name   (To show tags data)
+  git tag -a tag_name <commit no> -m "Type Message" (To tag old commit in case you forgot)
+  git push origin tag_name (Move only mentioned tag to remote)
+  git push origin --tags  (Move all tags in remote repo)
+  git tag -d <tag_no>  (To delete a tag)
+================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
